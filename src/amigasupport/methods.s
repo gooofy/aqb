@@ -35,7 +35,9 @@ method:
 	move.l	4(sp),d0
 	beq.s	nothing			/* no object: the result is 0 */
 	move.l	d0,a0
-	move.l	o_Class(a0),a0
+	move.l	o_Class(a0),d1
+	beq.s	no_class
+	move.l	d1,a0
 
 /* hook A0, object D0, message A1 */
 call:
@@ -47,4 +49,7 @@ call:
 enter:
 	move.l	h_Entry(a0),-(sp)
 nothing:
+	rts
+no_class:
+	moveq	#0,d0
 	rts
