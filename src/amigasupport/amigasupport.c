@@ -68,7 +68,9 @@ struct IORequest *ASUP_create_ext_io(CONST struct MsgPort *port, LONG io_size)
     req = AllocMem(io_size, MEMF_PUBLIC | MEMF_CLEAR);
     if (!req)
         return NULL;
-    req->io_Message.mn_Node.ln_Type = NT_MESSAGE;
+    /* unlike lxa's iorequests.c: CheckIO() says done for a request that was never
+     * sent, as for one of exec's CreateIORequest() */
+    req->io_Message.mn_Node.ln_Type = NT_REPLYMSG;
     req->io_Message.mn_ReplyPort    = (struct MsgPort *)port;
     req->io_Message.mn_Length       = io_size;    /* for ASUP_delete_ext_io() */
     return req;
