@@ -25,6 +25,7 @@ Improvements:
     * compiler: generate proper error message when a constant is assigned to (#24)
     * compiler: always linear scan for register allocation instead of graph coloring
     * compiler: SWAP statement implemented
+    * runtime, ide: message port, I/O request and BOOPSI helper functions are now those of lxa (MIT license), no code from clib2 is left
 
 Bug Fixes:
 
