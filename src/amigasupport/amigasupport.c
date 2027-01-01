@@ -145,7 +145,10 @@ BOOL ASUP_NameFromLock(BPTR lock, STRPTR buffer, LONG length)
 
     BPTR mylock = DupLock(lock);
     if (!mylock)
+    {
+        FreeMem (fib, sizeof (struct FileInfoBlock));
         return FALSE;
+    }
 
     // we start at the end (to avoid recursion) and word back to front
 
@@ -175,6 +178,7 @@ BOOL ASUP_NameFromLock(BPTR lock, STRPTR buffer, LONG length)
         }
 		else
 		{
+			UnLock (mylock2);
 			err = TRUE;
             goto clean_exit;
         }
