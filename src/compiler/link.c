@@ -1160,12 +1160,8 @@ static void write_hunk_reloc32 (AS_segment seg, FILE *f)
             cnt++;
         fwrite_u4 (f, cnt);
         fwrite_u4 (f, seg_to->hunk_id);
-        uint32_t i = 0;
         for (AS_segmentReloc32 r = relocs; r; r=r->next)
-        {
             fwrite_u4 (f, r->offset);
-            i++;
-        }
     }
     fwrite_u4 (f, 0);  // end marker
 }
